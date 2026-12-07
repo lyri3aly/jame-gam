@@ -1,0 +1,87 @@
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.InputSystem;
+
+public class Player : MonoBehaviour
+{
+    [Header("Stats")]
+    [SerializeField] private float moveSpeed = 6;
+    [SerializeField] private float maxHealth = 100;
+
+    [Header("Item")]
+    [SerializeField] private Transform itemHolder;
+    public ItemSO HoldingItem;
+    
+    public UnityEvent OnDeath;
+    
+    private float _currentHealth;
+    private bool _isDead;
+    
+    private Rigidbody2D _rigidbody;
+    private Vector2 _moveInput;
+    
+    private void Awake()
+    {
+        _currentHealth = maxHealth;
+        _rigidbody = GetComponent<Rigidbody2D>();
+    }
+
+    private void Update()
+    {
+        _moveInput = ReadInput();
+    }
+
+    private void FixedUpdate()
+    {
+        if (_isDead || _rigidbody == null) return;
+
+        _rigidbody.MovePosition(_rigidbody.position + _moveInput * (moveSpeed * Time.fixedDeltaTime));
+    }
+    
+    public void TakeDamage(float damage)
+    {
+        _currentHealth -= damage;
+
+        if (_currentHealth <= 0)
+        {
+            OnDeath?.Invoke();
+            _isDead = true;
+        }
+    }
+
+    public bool Pickup(ItemSO item)
+    {
+        if (HoldingItem != null || item == null) return false;
+        
+        HoldingItem = item;
+        Instantiate(item.Prefab, itemHolder, false);
+        
+        return true;
+    }
+
+    public bool Drop(Workstation station, out ItemSO item)
+    {
+        item = null;
+
+        if (station.CurrentItem != null || HoldingItem == null) return false;
+
+        item = HoldingItem;
+        if (itemHolder.childCount > 0) Destroy(itemHolder.GetChild(0).gameObject);
+        HoldingItem = null;
+        
+        return true;
+    }
+
+    private Vector2 ReadInput()
+    {
+        if (_isDead) return Vector2.zero;
+
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null)  return Vector2.zero;
+
+        float x = (keyboard.aKey.isPressed ? -1f : 0f) + (keyboard.dKey.isPressed ? 1f : 0f);
+        float y = (keyboard.sKey.isPressed ? -1f : 0f) + (keyboard.wKey.isPressed ? 1f : 0f);
+        
+        return new Vector2(x, y).normalized;
+    }
+}

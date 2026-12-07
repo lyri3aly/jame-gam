@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc5946b5c3984324baa95c0fde4c2025, type: 3}
+  m_Name: Sliced Apple
+  m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
+  Name: Apple
+  Icon: {fileID: 8654962484382370310, guid: 68ecc757e746e854a9fafc5bc3fb51c8, type: 3}
+  Prefab: {fileID: 2385970234848435795, guid: fbf2c0b1785de0548a5b7b969353a47b, type: 3}
+  NextState: {fileID: 0}
