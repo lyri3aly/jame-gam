@@ -10,11 +10,5 @@ public class StorageStation : MonoBehaviour, IInteractable
         player.Pickup(StoredItems[Random.Range(0, StoredItems.Length)]);
     }
     
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            Interact(collision.gameObject.GetComponent<Player>());
-        }
-    }
+
 }

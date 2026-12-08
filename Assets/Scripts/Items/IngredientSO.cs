@@ -4,4 +4,5 @@ using UnityEngine;
 public class IngredientSO : ItemSO
 {
     public IngredientSO NextState;
+    public WorkStationType ProcessType;
 }

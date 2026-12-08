@@ -3186,6 +3186,7 @@ GameObject:
   - component: {fileID: 330795034}
   - component: {fileID: 330795035}
   - component: {fileID: 330795036}
+  - component: {fileID: 330795037}
   m_Layer: 0
   m_Name: KitchenCounter
   m_TagString: Untagged
@@ -3202,11 +3203,12 @@ Transform:
   m_GameObject: {fileID: 330795033}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.8597498, y: 2.660916, z: -0.06288854}
+  m_LocalPosition: {x: -4.948228, y: 1.9009517, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1404639804}
+  m_Children:
+  - {fileID: 668458538}
+  m_Father: {fileID: 1314600967}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &330795035
 SpriteRenderer:
@@ -3314,6 +3316,22 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.84375, y: 0.84375}
   m_EdgeRadius: 0
+--- !u!114 &330795037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330795033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67c3d80f43ec4492a230c902097da95e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Workstation
+  itemHolder: {fileID: 668458538}
+  availableRecipes: []
+  Type: 1
+  ProcessDuration: 2
 --- !u!1 &353250250
 GameObject:
   m_ObjectHideFlags: 0
@@ -6100,6 +6118,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &668458537
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 668458538}
+  m_Layer: 0
+  m_Name: Item Holder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &668458538
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 668458537}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 330795034}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &669256515
 GameObject:
   m_ObjectHideFlags: 0
@@ -12062,6 +12111,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 330795034}
   - {fileID: 1444153217}
   - {fileID: 1521971739}
   m_Father: {fileID: 1157574994}
@@ -12848,7 +12898,6 @@ Transform:
   - {fileID: 556707146}
   - {fileID: 2129815799}
   - {fileID: 1050764754}
-  - {fileID: 330795034}
   - {fileID: 802036153}
   - {fileID: 652007931}
   - {fileID: 1838683259}
@@ -15390,7 +15439,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Workstation
   itemHolder: {fileID: 206461259}
-  CurrentItem: {fileID: 0}
+  availableRecipes:
+  - {fileID: 11400000, guid: cc8d39cc71cfbf441bf7b90e96b577d3, type: 2}
+  Type: 0
+  ProcessDuration: 2
 --- !u!1 &1534649717
 GameObject:
   m_ObjectHideFlags: 0

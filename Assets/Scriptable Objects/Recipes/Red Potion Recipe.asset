@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 352ca23424e24017a65e7f2525e16a6b, type: 3}
+  m_Name: Red Potion Recipe
+  m_EditorClassIdentifier: Assembly-CSharp::PotionRecipeSO
+  Name: 
+  Icon: {fileID: 0}
+  Prefab: {fileID: 0}
+  RequiredIngredients:
+  - {fileID: 11400000, guid: 6c9f25c71b520bc40a0867363e75aad8, type: 2}
+  - {fileID: 11400000, guid: 072902398dbb56e4488f7ed4a95cbb10, type: 2}
+  ResultPotion: {fileID: 11400000, guid: 0e37d98aba4d8c843b3184e6afbdba18, type: 2}

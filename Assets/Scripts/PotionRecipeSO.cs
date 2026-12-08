@@ -2,8 +2,8 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New Potion Recipe", menuName = "PotionRecipe")]
-public class PotionRecipeSO : ItemSO
+public class PotionRecipeSO : ScriptableObject
 {
-    public List<IngredientSO> Ingredients;
-    public PotionSO Potion;
+    public List<IngredientSO> RequiredIngredients;
+    public PotionSO ResultPotion;
 }

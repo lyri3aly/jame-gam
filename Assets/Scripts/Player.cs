@@ -38,6 +38,14 @@ public class Player : MonoBehaviour
         _rigidbody.MovePosition(_rigidbody.position + _moveInput * (moveSpeed * Time.fixedDeltaTime));
     }
     
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.TryGetComponent(out IInteractable interactable))
+        {
+            interactable.Interact(this);
+        }
+    }
+    
     public void TakeDamage(float damage)
     {
         _currentHealth -= damage;
