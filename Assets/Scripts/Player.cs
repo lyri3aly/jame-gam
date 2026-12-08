@@ -87,8 +87,13 @@ public class Player : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null)  return Vector2.zero;
 
-        float x = (keyboard.aKey.isPressed ? -1f : 0f) + (keyboard.dKey.isPressed ? 1f : 0f);
-        float y = (keyboard.sKey.isPressed ? -1f : 0f) + (keyboard.wKey.isPressed ? 1f : 0f);
+        // player controls (wasd or arrow keys)
+        float x = 
+            (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? -1f : 0f) +
+            (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1f :0f);
+        float y = 
+            (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? -1f : 0f) + 
+            (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1f : 0f);
         
         return new Vector2(x, y).normalized;
     }
