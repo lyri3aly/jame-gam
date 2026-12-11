@@ -8,6 +8,12 @@ public class Player : MonoBehaviour
     [SerializeField] private float moveSpeed = 6;
     [SerializeField] private float maxHealth = 100;
 
+    [Header("Visuals")]
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private Sprite leftSprite;
+    [SerializeField] private Sprite rightSprite;
+    [SerializeField] private Sprite backSprite;
+
     [Header("Item")]
     [SerializeField] private Transform itemHolder;
     public ItemSO HoldingItem;
@@ -29,6 +35,7 @@ public class Player : MonoBehaviour
     private void Update()
     {
         _moveInput = ReadInput();
+        UpdateSpriteDirection();
     }
 
     private void FixedUpdate()
@@ -36,6 +43,24 @@ public class Player : MonoBehaviour
         if (_isDead || _rigidbody == null) return;
 
         _rigidbody.MovePosition(_rigidbody.position + _moveInput * (moveSpeed * Time.fixedDeltaTime));
+    }
+
+    private void UpdateSpriteDirection()
+    {
+        if (spriteRenderer == null || _moveInput == Vector2.zero) return;
+
+        if (_moveInput.x < 0 && leftSprite != null)
+        {
+            spriteRenderer.sprite = leftSprite;
+        }
+        else if (_moveInput.x > 0 && rightSprite != null)
+        {
+            spriteRenderer.sprite = rightSprite;
+        }
+        else if (_moveInput.y > 0 && backSprite != null)
+        {
+            spriteRenderer.sprite = backSprite;
+        }
     }
     
     private void OnCollisionEnter2D(Collision2D collision)
